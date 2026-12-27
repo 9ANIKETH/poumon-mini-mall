@@ -29,8 +29,9 @@ poumon_mini_mall/android/app/src/main/assets/public/
 *.keystore
 *.jks
 
-# Large Binaries (attached via GitHub Releases instead of Git history)
+# Large Binaries (allow releases/*.apk for direct test download)
 *.apk
+!releases/*.apk
 demo.mp4
 
 # OS / Editor

@@ -15,7 +15,70 @@
     <img src="https://img.shields.io/badge/Capacitor-9.2%20APK-119EFF?style=flat-square&logo=capacitor&logoColor=fff" alt="Capacitor 9" />
     <img src="https://img.shields.io/badge/Poumon%20AI-EN%20%7C%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-C81E2B?style=flat-square" alt="Trilingual AI" />
   </p>
+  <p>
+    <a href="https://github.com/9ANIKETH/poumon-mini-mall/releases/download/v1.0.0/Poumon-Mini-Mall-v1.0.0.apk">
+      <img src="https://img.shields.io/badge/Download%20Test%20APK-v1.0.0%20(8.78%20MB)-0C831F?style=for-the-badge&logo=android&logoColor=white" alt="Download Test APK" />
+    </a>
+  </p>
 </div>
+
+---
+
+## About Poumon Mini Mall (`পৌমন মিনি মল`)
+
+> **Poumon Mini Mall Retail POS** is a next-generation, offline-first point-of-sale and store intelligence platform built for real-world Indian retail stores and mini-malls. Designed for speed at the billing counter, it unifies **GST-compliant thermal & A4 invoicing**, **FEFO (First-Expired, First-Out) batch inventory**, **live P&L analytics**, and a **trilingual voice-controlled AI Copilot** that understands **English, Bengali (বাংলা / Banglish), and Hindi (हिन्दी / Hinglish)** — enabling store owners to create bills, update stock, switch themes, and print receipts completely hands-free.
+
+### Android Test APK (`Poumon-Mini-Mall-v1.0.0.apk`)
+Ready to test on any Android device without setting up a dev environment:
+- **Direct GitHub Release Download:** [`Poumon-Mini-Mall-v1.0.0.apk` (8.78 MB)](https://github.com/9ANIKETH/poumon-mini-mall/releases/download/v1.0.0/Poumon-Mini-Mall-v1.0.0.apk)
+- **Repository Copy:** [`releases/Poumon-Mini-Mall-v1.0.0.apk`](releases/Poumon-Mini-Mall-v1.0.0.apk)
+- **Permissions Included:** Microphone (Voice AI), Camera (Barcode Scanner), Bluetooth / USB (ESC/POS Thermal Printer), and Storage (PDF/CSV/JSON Exports).
+
+---
+
+## Code Highlights
+
+### 1. Trilingual Voice-to-Bill NLP Parser (`poumon_mini_mall/src/utils/aiAppController.js`)
+Parses multi-item spoken billing commands across English, Bengali, Banglish, Hindi, and Hinglish into structured POS actions with zero latency:
+
+```javascript
+// Example: "2ta doodh ar 3ta dim er bill banau cash e 10% char dao"
+//       -> { type: "CREATE_AND_SAVE_BILL", items: [2x Milk, 3x Eggs], paymentMode: "Cash", discount: { mode: "pct", value: 10 } }
+export function parseAppCommand(rawText = "", ctx = {}, preferredLang = "auto") {
+  const items = extractCartItemsFromSpeech(rawText, ctx.products);
+  const meta = extractBillMeta(rawText); // Extracts Cash/UPI, % or flat ₹ discount, customer & phone
+  if (wantsMakeOrSaveBill && (items.length > 0 || ctx?.cartSummary?.itemCount > 0)) {
+    return { type: "CREATE_AND_SAVE_BILL", items, ...meta };
+  }
+  return null;
+}
+```
+
+### 2. Native Android Voice & Export Bridge (`poumon_mini_mall/android/.../MainActivity.java`)
+Bridges web JavaScript directly to Android's hardware `SpeechRecognizer`, `TextToSpeech`, `PrintManager`, and `MediaStore.Downloads`:
+
+```java
+@JavascriptInterface
+public void speak(final String text, final String localeTag, final float rate, final float pitch) {
+  runOnUiThread(() -> {
+    tts.setLanguage(Locale.forLanguageTag(localeTag));
+    tts.setSpeechRate(rate);
+    tts.setPitch(pitch);
+    tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "poumon_tts");
+  });
+}
+```
+
+### 3. Offline-First SQLite Store Sync (`poumon_mini_mall/server/sqliteDb.js`)
+Persists products, FEFO expiry batches, walk-in/stock-in/online bills, and store settings to local `poumon.db`:
+
+```sql
+CREATE TABLE IF NOT EXISTS kv_store (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+```
 
 ---
 
