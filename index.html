@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blinkit — Everything delivered in 8 minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Sticky Header -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="brand" aria-label="Blinkit Home">
+        <span class="brand-blink">blink</span><span class="brand-it">it</span>
+      </a>
+
+      <button class="location-btn" id="locationBtn" type="button">
+        <span class="delivery-eta">Delivery in 8 minutes</span>
+        <span class="delivery-address">
+          <span id="currentAddress">Indiranagar, Bengaluru 560038</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+
+      <div class="search-box">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder='Search "milk", "chips", "atta"...' autocomplete="off" />
+        <button class="clear-search" id="clearSearchBtn" type="button" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="login-btn" id="loginBtn" type="button">Login</button>
+        <button class="cart-btn" id="cartBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span id="cartBtnText">My Cart</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-main">
+        <div class="hero-content">
+          <span class="hero-pill">⚡ 8-MINUTE DELIVERY</span>
+          <h1>Fresh groceries &amp; daily essentials at your door</h1>
+          <p>Order milk, fruits, snacks, cold drinks &amp; more. Free delivery on orders above ₹199.</p>
+          <button class="hero-cta" id="shopNowBtn" type="button">Shop Now</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-emoji-grid">
+            <span>🥛</span><span>🥑</span><span>🍞</span><span>🍫</span>
+            <span>🍓</span><span>🧃</span><span>☕</span><span>🥔</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="promo-cards">
+        <div class="promo-card promo-teal" data-category="Cold Drinks &amp; Juices">
+          <div>
+            <h3>Chilled Drinks</h3>
+            <p>Coke, juices &amp; sodas in 8 mins</p>
+            <span class="promo-tag">Order Now →</span>
+          </div>
+          <span class="promo-emoji">🥤</span>
+        </div>
+        <div class="promo-card promo-amber" data-category="Snacks &amp; Munchies">
+          <div>
+            <h3>Munchies &amp; Chips</h3>
+            <p>Late night cravings sorted</p>
+            <span class="promo-tag">Order Now →</span>
+          </div>
+          <span class="promo-emoji">🍟</span>
+        </div>
+        <div class="promo-card promo-rose" data-category="Fruits &amp; Vegetables">
+          <div>
+            <h3>Farm Fresh Produce</h3>
+            <p>Handpicked fruits &amp; veggies</p>
+            <span class="promo-tag">Order Now →</span>
+          </div>
+          <span class="promo-emoji">🥬</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Grid -->
+    <section class="categories-section">
+      <div class="section-header">
+        <h2>Shop by Category</h2>
+        <button class="reset-filter-btn" id="resetFilterBtn" type="button" hidden>Show All</button>
+      </div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <!-- Search / Filter Status -->
+    <div class="filter-banner" id="filterBanner" hidden>
+      <span id="filterStatusText"></span>
+      <button type="button" id="clearFilterBannerBtn">Clear filter</button>
+    </div>
+
+    <!-- Product Sections -->
+    <section class="products-section" id="productsContainer"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-blink">blink</span><span class="brand-it">it</span>
+        <p>Everything delivered in 8 minutes. Built with HTML, CSS &amp; JS.</p>
+      </div>
+      <div class="footer-links">
+        <span>About</span>
+        <span>Careers</span>
+        <span>Partner</span>
+        <span>Privacy</span>
+        <span>Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="cart-header">
+      <h3>My Cart</h3>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="cart-body" id="cartBody">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="bill-card">
+        <h4>Bill details</h4>
+        <div class="bill-row">
+          <span>Items total</span>
+          <span id="billItemsTotal">₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery charge</span>
+          <span id="billDelivery">₹25</span>
+        </div>
+        <div class="bill-row">
+          <span>Handling charge</span>
+          <span>₹2</span>
+        </div>
+        <div class="bill-row bill-grand">
+          <span>Grand total</span>
+          <span id="billGrandTotal">₹0</span>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" type="button">
+        <span id="checkoutTotal">₹0</span>
+        <span>Proceed to Pay →</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Location Modal -->
+  <div class="modal-backdrop" id="locationModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Change Location</h3>
+        <button class="close-btn" id="closeLocationBtn" type="button">&times;</button>
+      </div>
+      <p class="modal-sub">Choose your delivery address for 8-minute delivery</p>
+      <div class="saved-addresses">
+        <button type="button" class="address-option" data-address="Indiranagar, Bengaluru 560038">
+          <strong>🏠 Home</strong>
+          <span>12th Main Rd, Indiranagar, Bengaluru 560038</span>
+        </button>
+        <button type="button" class="address-option" data-address="Koramangala 4th Block, Bengaluru 560034">
+          <strong>🏢 Work</strong>
+          <span>80 Feet Rd, Koramangala 4th Block, Bengaluru 560034</span>
+        </button>
+        <button type="button" class="address-option" data-address="Bandra West, Mumbai 400050">
+          <strong>📍 Bandra West</strong>
+          <span>Hill Road, Bandra West, Mumbai 400050</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Log in or Sign up</h3>
+        <button class="close-btn" id="closeLoginBtn" type="button">&times;</button>
+      </div>
+      <p class="modal-sub">Enter your mobile number to continue</p>
+      <form id="loginForm" class="login-form">
+        <div class="phone-input-wrap">
+          <span class="country-code">+91</span>
+          <input type="tel" id="phoneInput" maxlength="10" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required />
+        </div>
+        <button type="submit" class="primary-submit-btn">Continue</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Mobile Floating Cart Bar -->
+  <button class="mobile-floating-cart" id="mobileFloatingCart" type="button" hidden>
+    <div class="mfc-left">
+      <span class="mfc-count" id="mfcCount">0 items</span>
+      <span class="mfc-total" id="mfcTotal">₹0</span>
+    </div>
+    <span class="mfc-action">View Cart →</span>
+  </button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mbn-item active" data-nav="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" class="mbn-item" data-nav="categories">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Categories</span>
+    </button>
+    <button type="button" class="mbn-item" data-nav="cart">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <span>Cart</span>
+    </button>
+    <button type="button" class="mbn-item" data-nav="account">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Account</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

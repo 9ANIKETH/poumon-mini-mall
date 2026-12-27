@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/poumon-logo-circle.png" />
+    <link rel="apple-touch-icon" href="/images/poumon-logo-circle.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#c81e2b" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>পৌমন মিনি মল • Retail POS</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem("poumon_settings");
+          var mode = raw ? (JSON.parse(raw).themeMode || "day") : "day";
+          var dark = mode === "night" || (mode === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var t = dark ? "dark" : "light";
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", dark ? "#140f0e" : "#c81e2b");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

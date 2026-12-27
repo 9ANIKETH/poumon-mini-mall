@@ -1,0 +1,17 @@
+{
+  "name": "পৌমন মিনি মল • Retail POS",
+  "short_name": "Poumon Mall",
+  "description": "Poumon Mini Mall Smart Retail POS — Billing, Inventory, Reports & AI Assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a0b0d",
+  "theme_color": "#c81e2b",
+  "icons": [
+    {
+      "src": "/images/poumon-logo-circle.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
